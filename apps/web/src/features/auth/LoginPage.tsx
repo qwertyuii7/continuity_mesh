@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import { ContinuityMeshLogo } from "../../components/layout/AppShell";
@@ -70,26 +70,6 @@ export function LoginPage() {
           </span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
-
-        <div
-          className="mt-5 flex items-start gap-2 rounded-[6px] border p-3 text-xs"
-          style={{
-            backgroundColor: "var(--canvas)",
-            borderColor: "var(--border)",
-            color: "var(--text-secondary)",
-          }}
-        >
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" style={{ color: "var(--warning)" }} />
-          <div>
-            <div className="font-medium" style={{ color: "var(--text-primary)" }}>
-              Simulated environment only
-            </div>
-            <div className="mt-0.5">
-              All telemetry, services, and recovery actions run in a deterministic local simulator.
-              No production credentials or cloud accounts are connected.
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   );
