@@ -23,7 +23,7 @@ import {
   InlineError,
   LoadingSkeleton,
 } from "../../components/ui/Feedback";
-import { apiRequest } from "../../lib/api-client";
+import { API_BASE, apiRequest } from "../../lib/api-client";
 import { formatAgentName, formatTimestamp } from "../../lib/formatters";
 import type {
   AuthSessionResponse,
@@ -77,7 +77,7 @@ export function IncidentDetailPage({ session }: { session: AuthSessionResponse }
 
   useEffect(() => {
     if (!wfId || (wfStatus !== "queued" && wfStatus !== "running")) return;
-    const es = new EventSource(`/api/v1/workflows/${wfId}/events`, { withCredentials: true });
+    const es = new EventSource(`${API_BASE}/workflows/${wfId}/events`, { withCredentials: true });
     const handleEvent = (ev: MessageEvent) => {
       setLiveEvents((prev) => [...prev.slice(-14), `${ev.type}: ${ev.data}`]);
       queryClient.invalidateQueries({ queryKey: ["incident", incidentId] });

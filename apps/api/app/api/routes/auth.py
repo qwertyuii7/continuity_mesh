@@ -48,7 +48,7 @@ async def create_demo_session(response: Response, db: AsyncSession = Depends(get
         value=token,
         httponly=True,
         secure=settings.session_cookie_secure,
-        samesite="lax",
+        samesite="none" if settings.session_cookie_secure else "lax",
         max_age=86400 * 7,
         path="/",
     )

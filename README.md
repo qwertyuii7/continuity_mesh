@@ -123,6 +123,18 @@ Open [http://localhost:5173/login](http://localhost:5173/login).
 
 ---
 
+## Deploying to Vercel
+
+1. **Frontend (Vercel):**
+   - Import `qwertyuii7/continuity_mesh` in Vercel.
+   - Root `vercel.json` (and `apps/web/vercel.json`) automatically configures the Vite build (`apps/web/dist`) and SPA rewrites.
+   - Set environment variable `VITE_API_BASE_URL` to your deployed FastAPI URL (e.g. `https://continuitymesh-api.onrender.com`).
+2. **Backend (`apps/api`):**
+   - Deploy `apps/api/Dockerfile` to Render, Railway, or Fly.io with PostgreSQL (`DATABASE_URL=postgresql+asyncpg://...`).
+   - Set `CORS_ORIGINS=https://your-app.vercel.app`, `SESSION_COOKIE_SECURE=true`, and a strong `SECRET_KEY`.
+
+---
+
 ## Canonical 3-Minute Demo Sequence
 
 1. **Enter Demo Workspace (`/login`):** Click **Continue with demo workspace** (`Alex Rivera` in `acme-ops` / `storefront-platform`).
