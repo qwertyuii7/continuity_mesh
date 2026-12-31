@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import { ContinuityMeshLogo } from "../../components/layout/AppShell";
+import { StarfieldCanvas } from "../../components/layout/StarfieldCanvas";
 import { InlineError } from "../../components/ui/Feedback";
 import { apiRequest } from "../../lib/api-client";
 import type { AuthSessionResponse } from "../../types/api";
@@ -24,11 +25,12 @@ export function LoginPage() {
 
   return (
     <div
-      className="flex min-h-screen items-center justify-center px-4"
+      className="relative flex min-h-screen items-center justify-center px-4"
       style={{ backgroundColor: "var(--canvas)" }}
     >
+      <StarfieldCanvas />
       <div
-        className="w-full max-w-md rounded-[8px] border p-6"
+        className="relative z-10 w-full max-w-md rounded-[8px] border p-6"
         style={{
           backgroundColor: "var(--surface)",
           borderColor: "var(--border)",

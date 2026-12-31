@@ -16,6 +16,14 @@ export class ApiError extends Error {
   }
 }
 
+function runFallback<T>(path: string, init?: RequestInit): T {
+  const fallback = handleStaticDemoFallback(path, init);
+  if (fallback === null) {
+    throw new ApiError("UNAUTHORIZED", "Authentication required.", 401);
+  }
+  return fallback as T;
+}
+
 export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
@@ -28,30 +36,23 @@ export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T
       ...init,
     });
   } catch (networkErr) {
-    // Only use static demo fallback when no external backend URL is configured
     if (!API_ORIGIN && !import.meta.env.VITEST) {
-      const fallback = handleStaticDemoFallback(path, init);
-      if (fallback === null) {
-        throw new ApiError("UNAUTHORIZED", "Authentication required.", 401);
-      }
-      return fallback as T;
+      return runFallback<T>(path, init);
     }
     throw networkErr;
   }
 
+  const contentType = res.headers?.get("content-type") ?? "";
+  const isHtml = contentType.includes("text/html");
+  const isJson = contentType.includes("application/json");
+
+  // On static hosts (e.g. Vercel without VITE_API_BASE_URL), SPA rewrites return 200 OK text/html
+  // (index.html) or 404/405 non-JSON for /api/v1/* routes.
+  if (!API_ORIGIN && !import.meta.env.VITEST && (isHtml || (!res.ok && !isJson && (res.status === 404 || res.status === 405)))) {
+    return runFallback<T>(path, init);
+  }
+
   if (!res.ok) {
-    const contentType = res.headers?.get("content-type") ?? "";
-    const isJson = contentType.includes("application/json");
-
-    // On static hosts (e.g. Vercel without VITE_API_BASE_URL), /api/v1/* returns 404/405 HTML
-    if (!isJson && (res.status === 404 || res.status === 405) && !API_ORIGIN && !import.meta.env.VITEST) {
-      const fallback = handleStaticDemoFallback(path, init);
-      if (fallback === null) {
-        throw new ApiError("UNAUTHORIZED", "Authentication required.", 401);
-      }
-      return fallback as T;
-    }
-
     let code = `HTTP_${res.status}`;
     let message = res.statusText || `Request failed (HTTP ${res.status})`;
     let details: Record<string, unknown> = {};
@@ -68,5 +69,12 @@ export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T
     throw new ApiError(code, message, res.status, details);
   }
 
-  return res.json() as Promise<T>;
+  try {
+    return (await res.json()) as T;
+  } catch (parseErr) {
+    if (!API_ORIGIN && !import.meta.env.VITEST) {
+      return runFallback<T>(path, init);
+    }
+    throw parseErr;
+  }
 }

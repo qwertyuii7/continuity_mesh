@@ -380,15 +380,37 @@ export function handleStaticDemoFallback(path: string, init?: RequestInit): unkn
   }
 
   if (cleanPath === "/incidents") {
-    const openSet = new Set(["open", "investigating", "awaiting_approval", "recovering"]);
+    const qs = path.includes("?") ? new URLSearchParams(path.split("?")[1]) : new URLSearchParams();
+    const statusParam = qs.get("status") ?? "all";
+    const severityParam = qs.get("severity") ?? "all";
+    const qParam = (qs.get("q") ?? "").trim().toLowerCase();
+
+    const openSet = new Set(["open", "investigating", "awaiting_approval", "recovering", "monitoring"]);
     const open = state.incidents.filter((i) => openSet.has(i.status)).length;
     const closed = state.incidents.length - open;
+
+    let filtered = state.incidents;
+    if (statusParam === "open_group") filtered = filtered.filter((i) => openSet.has(i.status));
+    else if (statusParam === "closed_group") filtered = filtered.filter((i) => !openSet.has(i.status));
+    else if (statusParam && statusParam !== "all") filtered = filtered.filter((i) => i.status === statusParam);
+
+    if (severityParam && severityParam !== "all") {
+      filtered = filtered.filter((i) => i.severity === severityParam);
+    }
+    if (qParam) {
+      filtered = filtered.filter(
+        (i) =>
+          i.incident_key.toLowerCase().includes(qParam) ||
+          i.title.toLowerCase().includes(qParam)
+      );
+    }
+
     return {
-      items: state.incidents,
+      items: filtered,
       counts: { open, closed, all: state.incidents.length },
       page: 1,
       page_size: 25,
-      total: state.incidents.length,
+      total: filtered.length,
     };
   }
 
@@ -483,6 +505,11 @@ export function handleStaticDemoFallback(path: string, init?: RequestInit): unkn
     return { items: state.evidenceByIncident[evMatch[1]] ?? [] };
   }
 
+  const hypMatch = cleanPath.match(/^\/incidents\/([^/]+)\/hypotheses$/);
+  if (hypMatch) {
+    return { items: state.hypothesesByIncident[hypMatch[1]] ?? [] };
+  }
+
   const tlMatch = cleanPath.match(/^\/incidents\/([^/]+)\/timeline$/);
   if (tlMatch) {
     const incId = tlMatch[1];
@@ -494,6 +521,12 @@ export function handleStaticDemoFallback(path: string, init?: RequestInit): unkn
 
   if (cleanPath === "/services") {
     return { items: state.services };
+  }
+
+  const svcMatch = cleanPath.match(/^\/services\/([^/]+)$/);
+  if (svcMatch) {
+    const svc = state.services.find((s) => s.id === svcMatch[1]) ?? state.services[0];
+    return { service: svc, events: [] };
   }
 
   if (cleanPath === "/agents") {

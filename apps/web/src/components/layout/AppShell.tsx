@@ -22,6 +22,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { apiRequest } from "../../lib/api-client";
 import type { AuthSessionResponse } from "../../types/api";
 import { CommandPalette } from "./CommandPalette";
+import { StarfieldCanvas } from "./StarfieldCanvas";
 
 const NAV_GROUPS = [
   {
@@ -119,7 +120,8 @@ export function AppShell({
   };
 
   return (
-    <div className="flex min-h-screen flex-col" style={{ backgroundColor: "var(--canvas)" }}>
+    <div className="relative flex min-h-screen flex-col" style={{ backgroundColor: "var(--canvas)" }}>
+      <StarfieldCanvas />
       {/* Top Bar (56px) */}
       <header
         className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b px-4"

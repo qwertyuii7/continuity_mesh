@@ -10,6 +10,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+import { IceCard } from "./IceCard";
+
 function ConnectorDown() {
   return (
     <div className="flex justify-center py-1" aria-hidden="true">
@@ -47,8 +49,8 @@ export function WorkflowPipeline() {
           </p>
         </div>
 
-        {/* macOS + GitHub Actions Pipeline Window */}
-        <div className="mt-8 overflow-hidden rounded-[8px] border border-[#30363D] bg-[#0D1117]">
+        {/* macOS + GitHub Actions Pipeline Window with Snow Ceiling */}
+        <IceCard className="mt-8 bg-[#0D1117]">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#30363D] bg-[#161B22] px-4 py-2.5">
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -301,7 +303,7 @@ export function WorkflowPipeline() {
               </div>
             </div>
           </div>
-        </div>
+        </IceCard>
       </div>
     </section>
   );

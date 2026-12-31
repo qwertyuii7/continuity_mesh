@@ -9,6 +9,7 @@ import { DiffViewer } from "../components/ui/DiffViewer";
 import { ApprovalDetailPage } from "../features/approvals/ApprovalDetailPage";
 import { IncidentsListPage } from "../features/incidents/IncidentsListPage";
 import { LandingPage } from "../features/landing/LandingPage";
+import { handleStaticDemoFallback } from "../lib/demo-fallback";
 import type { AuthSessionResponse } from "../types/api";
 
 const MOCK_SESSION: AuthSessionResponse = {
@@ -174,5 +175,34 @@ describe("ContinuityMesh UI components", () => {
     const demoLinks = screen.getAllByRole("link", { name: /Launch Demo|Explore the platform|Launch ContinuityMesh Demo/i });
     expect(demoLinks.length).toBeGreaterThanOrEqual(3);
     expect(demoLinks[0]).toHaveAttribute("href", "/login");
+  });
+
+  it("executes full static demo fallback lifecycle without errors", () => {
+    const sess = handleStaticDemoFallback("/auth/demo-session", { method: "POST" }) as {
+      user: { display_name: string };
+    };
+    expect(sess.user.display_name).toBe("Alex Rivera");
+
+    const rep = handleStaticDemoFallback("/simulator/replay", { method: "POST" }) as {
+      incident_id: string;
+    };
+    expect(rep.incident_id).toBeTruthy();
+
+    handleStaticDemoFallback(`/incidents/${rep.incident_id}/investigations`, { method: "POST" });
+    const detail = handleStaticDemoFallback(`/incidents/${rep.incident_id}`) as {
+      incident: { status: string };
+      recovery_plans: { id: string }[];
+    };
+    expect(detail.incident.status).toBe("awaiting_approval");
+    const pid = detail.recovery_plans[0].id;
+
+    handleStaticDemoFallback(`/recovery-plans/${pid}/approve`, { method: "POST" });
+    const exec = handleStaticDemoFallback(`/recovery-plans/${pid}/execute`, { method: "POST" }) as {
+      status: string;
+    };
+    expect(exec.status).toBe("verified");
+
+    const chain = handleStaticDemoFallback("/audit/verify-chain") as { valid: boolean };
+    expect(chain.valid).toBe(true);
   });
 });
