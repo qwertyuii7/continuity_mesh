@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 
 import { ContinuityMeshLogo } from "../../components/layout/AppShell";
 import { StarfieldCanvas } from "../../components/layout/StarfieldCanvas";
@@ -36,6 +36,15 @@ export function LoginPage() {
           borderColor: "var(--border)",
         }}
       >
+        <Link
+          to="/"
+          className="mb-4 inline-flex items-center gap-1.5 text-xs no-underline hover:underline"
+          style={{ color: "var(--text-secondary)" }}
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Back to home</span>
+        </Link>
+
         <div className="flex items-center gap-2.5">
           <ContinuityMeshLogo />
           <span className="text-base font-semibold" style={{ color: "var(--text-primary)" }}>

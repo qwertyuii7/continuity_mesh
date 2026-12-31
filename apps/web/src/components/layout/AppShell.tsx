@@ -7,6 +7,7 @@ import {
   Bot,
   CheckSquare,
   FileClock,
+  Home,
   LogOut,
   Menu,
   Moon,
@@ -141,7 +142,7 @@ export function AppShell({
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
 
-          <Link to="/overview" className="flex items-center gap-2 no-underline">
+          <Link to="/" title="Back to landing page" className="flex items-center gap-2 no-underline">
             <ContinuityMeshLogo />
             <span className="text-sm font-semibold tracking-tight" style={{ color: "var(--text-primary)" }}>
               ContinuityMesh
@@ -176,6 +177,21 @@ export function AppShell({
         </div>
 
         <div className="flex items-center gap-2">
+          <Link
+            to="/"
+            title="Back to landing page"
+            aria-label="Back to landing page"
+            className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border px-2 text-xs no-underline"
+            style={{
+              backgroundColor: "var(--canvas)",
+              borderColor: "var(--border)",
+              color: "var(--text-secondary)",
+            }}
+          >
+            <Home className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden md:inline">Home</span>
+          </Link>
+
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}

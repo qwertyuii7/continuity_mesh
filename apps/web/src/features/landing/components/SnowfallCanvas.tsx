@@ -31,19 +31,26 @@ export function SnowfallCanvas() {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const count = Math.min(80, Math.max(36, Math.floor((width * height) / 22000)));
-    const flakes: Flake[] = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: 0.8 + Math.random() * 1.7,
-      speedY: 0.35 + Math.random() * 0.75,
-      speedX: (Math.random() - 0.5) * 0.3,
-      alpha: 0.14 + Math.random() * 0.42,
-      phase: Math.random() * Math.PI * 2,
-    }));
+    const buildFlakes = () => {
+      const isMobile = width < 768;
+      const count = isMobile
+        ? Math.min(36, Math.max(18, Math.floor((width * height) / 14000)))
+        : Math.min(80, Math.max(36, Math.floor((width * height) / 22000)));
+      return Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: isMobile ? 0.7 + Math.random() * 1.3 : 0.8 + Math.random() * 1.7,
+        speedY: (isMobile ? 0.28 : 0.35) + Math.random() * 0.65,
+        speedX: (Math.random() - 0.5) * 0.28,
+        alpha: 0.14 + Math.random() * 0.4,
+        phase: Math.random() * Math.PI * 2,
+      }));
+    };
+
+    let flakes: Flake[] = buildFlakes();
 
     const draw = (t: number) => {
-      ctx.clearRect(0, 0, width, height);
+      ctx!.clearRect(0, 0, width, height);
       for (const f of flakes) {
         if (!reducedMotion) {
           f.y += f.speedY;
@@ -55,10 +62,10 @@ export function SnowfallCanvas() {
           if (f.x > width + 4) f.x = -4;
           if (f.x < -4) f.x = width + 4;
         }
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(240, 246, 252, ${f.alpha})`;
-        ctx.fill();
+        ctx!.beginPath();
+        ctx!.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx!.fillStyle = `rgba(240, 246, 252, ${f.alpha})`;
+        ctx!.fill();
       }
     };
 
@@ -75,6 +82,7 @@ export function SnowfallCanvas() {
     const onResize = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
+      flakes = buildFlakes();
       if (reducedMotion) draw(0);
     };
     window.addEventListener("resize", onResize);
@@ -89,7 +97,7 @@ export function SnowfallCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-20"
+      className="pointer-events-none fixed inset-0 z-20 h-full w-full"
     />
   );
 }

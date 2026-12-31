@@ -14,7 +14,7 @@ import { WorkflowPipeline } from "./components/WorkflowPipeline";
 
 export function LandingPage() {
   return (
-    <div className="relative min-h-screen bg-[#0D1117] text-[#F0F6FC]">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#0D1117] text-[#F0F6FC]">
       <SnowfallCanvas />
       <LandingNavbar />
       <main>
