@@ -4,27 +4,30 @@ const PRINCIPLES = [
   {
     icon: Lock,
     rule: "POLICY_01 · HUMAN_GATE",
-    title: "Human-in-the-loop",
-    description: "Recovery proposals require explicit approval before execution.",
+    title: "Human approval first",
+    description:
+      "AI never makes silent production changes. Every proposed fix pauses for an engineer or lead to review and approve.",
   },
   {
     icon: ShieldCheck,
     rule: "POLICY_02 · ALLOWLIST",
-    title: "Deterministic policy engine",
-    description: "The LLM cannot independently authorize infrastructure changes.",
+    title: "Strict policy guardrails",
+    description:
+      "Every action is checked against deterministic safety rules—blocking arbitrary commands, scripts, or unapproved targets.",
   },
   {
     icon: Terminal,
     rule: "POLICY_03 · SIMULATED_ONLY",
-    title: "Simulator-first execution",
+    title: "Safe simulation before rollout",
     description:
-      "The current demonstration executes only allowlisted simulated actions, not live production changes.",
+      "The current demonstration executes only allowlisted actions inside an isolated simulator, never touching live customer systems.",
   },
   {
     icon: FileClock,
     rule: "POLICY_04 · HASH_CHAIN",
-    title: "Auditable decisions",
-    description: "Workflow actions are recorded with a hash-chained audit trail.",
+    title: "Compliance-ready audit trail",
+    description:
+      "Every investigation step, approval decision, and recovery action is recorded in a tamper-evident hash chain.",
   },
 ];
 
@@ -37,7 +40,7 @@ export function SecuritySection() {
             05 · SECURITY &amp; GOVERNANCE
           </div>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#F0F6FC] sm:text-3xl">
-            Autonomy with boundaries.
+            AI speed with enterprise guardrails.
           </h2>
         </div>
 

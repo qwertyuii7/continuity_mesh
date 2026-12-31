@@ -7,7 +7,7 @@ const CAPABILITIES = [
     icon: Search,
     filename: "01_investigate.py",
     title: "Investigate",
-    description: "Specialized agents examine infrastructure signals in parallel.",
+    description: "Specialist agents check database, API, and dependency health at the same time.",
     lines: [
       { ln: "1", text: "await parallel([", tone: "muted" },
       { ln: "2", text: "  investigate_db(inc_id),", tone: "light" },
@@ -18,8 +18,8 @@ const CAPABILITIES = [
   {
     icon: GitMerge,
     filename: "02_correlate.json",
-    title: "Correlate",
-    description: "Evidence is connected into traceable root-cause hypotheses.",
+    title: "Pinpoint cause",
+    description: "Signals are linked to exact evidence IDs so your team sees why it happened.",
     lines: [
       { ln: "1", text: '{ "rank": 1,', tone: "muted" },
       { ln: "2", text: '  "support": "high",', tone: "green" },
@@ -30,9 +30,9 @@ const CAPABILITIES = [
   {
     icon: Shield,
     filename: "03_recovery.diff",
-    title: "Recover",
+    title: "Approve & fix",
     description:
-      "The system proposes controlled recovery actions with deterministic policy checks.",
+      "Review the exact configuration change, policy checks, and rollback plan before approving.",
     lines: [
       { ln: "1", text: "- retry.strategy: fixed (8)", tone: "red" },
       { ln: "2", text: "+ retry.strategy: exponential (3)", tone: "green" },
@@ -43,9 +43,9 @@ const CAPABILITIES = [
   {
     icon: CheckCircle2,
     filename: "04_verify.log",
-    title: "Verify",
+    title: "Verify & audit",
     description:
-      "Execution results are checked, and every important action is recorded in an audit trail.",
+      "System health is verified against live thresholds and logged in a tamper-evident audit trail.",
     lines: [
       { ln: "1", text: "[OK] db_connections: 72 <= 120", tone: "green" },
       { ln: "2", text: "[OK] p95_latency: 320 <= 500ms", tone: "green" },
@@ -68,10 +68,10 @@ export function SolutionSection() {
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
         <div className="max-w-2xl">
           <div className="font-mono text-[11px] font-semibold tracking-wider text-[#8B949E]">
-            03 · THE PLATFORM
+            03 · HOW IT HELPS YOUR TEAM
           </div>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#F0F6FC] sm:text-3xl">
-            One coordinated incident lifecycle.
+            One clear workflow from alert to resolution.
           </h2>
         </div>
 

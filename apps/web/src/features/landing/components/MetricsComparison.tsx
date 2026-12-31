@@ -9,7 +9,7 @@ export function MetricsComparison() {
             06 · SIMULATED RECOVERY · STOREFRONT PLATFORM
           </div>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#F0F6FC]">
-            Deterministic before-and-after verification.
+            See the recovery impact in minutes, not hours.
           </h2>
         </div>
 
@@ -31,15 +31,15 @@ export function MetricsComparison() {
             </div>
             <div className="space-y-2.5 p-5 font-mono text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[#8B949E]">01 DB CONNECTIONS</span>
+                <span className="text-[#8B949E]">01 DATABASE LOAD (CONNECTIONS)</span>
                 <span className="font-semibold text-[#F85149]">198 / 200</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#8B949E]">02 P95 LATENCY</span>
+                <span className="text-[#8B949E]">02 CHECKOUT SPEED (P95)</span>
                 <span className="font-semibold text-[#F85149]">4,800 ms</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#8B949E]">03 PAYMENT TIMEOUTS</span>
+                <span className="text-[#8B949E]">03 PAYMENT FAILURES</span>
                 <span className="font-semibold text-[#D29922]">18.0%</span>
               </div>
             </div>
@@ -62,15 +62,15 @@ export function MetricsComparison() {
             </div>
             <div className="space-y-2.5 p-5 font-mono text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[#8B949E]">01 DB CONNECTIONS</span>
+                <span className="text-[#8B949E]">01 DATABASE LOAD (CONNECTIONS)</span>
                 <span className="font-semibold text-[#3FB950]">72 / 200</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#8B949E]">02 P95 LATENCY</span>
+                <span className="text-[#8B949E]">02 CHECKOUT SPEED (P95)</span>
                 <span className="font-semibold text-[#3FB950]">320 ms</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#8B949E]">03 PAYMENT TIMEOUTS</span>
+                <span className="text-[#8B949E]">03 PAYMENT FAILURES</span>
                 <span className="font-semibold text-[#3FB950]">2.0%</span>
               </div>
             </div>

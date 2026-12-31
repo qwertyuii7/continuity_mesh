@@ -6,23 +6,23 @@ const PROBLEMS = [
   {
     icon: Layers,
     file: "signals.fragmented.log",
-    title: "Fragmented signals",
+    title: "Scattered alerts",
     description:
-      "Metrics, deployments, logs and dependency failures live in different places.",
+      "Metrics, logs, and recent deployments live in separate tools, forcing teams to piece the story together manually.",
   },
   {
     icon: Clock,
     file: "triage.manual.sh",
-    title: "Slow investigation",
+    title: "Slow triage",
     description:
-      "Teams manually correlate evidence before understanding what actually happened.",
+      "Senior engineers lose critical minutes hunting for what changed while customers experience timeouts and errors.",
   },
   {
     icon: AlertTriangle,
     file: "recovery.unverified.diff",
-    title: "Risky recovery",
+    title: "Risky fixes",
     description:
-      "Even after identifying a possible cause, recovery requires careful coordination, validation and accountability.",
+      "Rushing a fix without policy checks or a clear rollback plan can turn a minor slowdown into a major outage.",
   },
 ];
 
@@ -32,15 +32,15 @@ export function ProblemSection() {
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
         <div className="max-w-2xl">
           <div className="font-mono text-[11px] font-semibold tracking-wider text-[#8B949E]">
-            02 · THE PROBLEM
+            02 · WHY IT MATTERS
           </div>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#F0F6FC] sm:text-3xl">
-            Infrastructure failures are rarely isolated.
+            Downtime is expensive because teams spend hours guessing.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#8B949E] sm:text-[15px]">
-            A single deployment change can trigger cascading failures across services. Engineers
-            often investigate fragmented telemetry, correlate unrelated signals manually, and
-            coordinate recovery across multiple tools.
+            A single configuration change can trigger cascading failures across your stack. Instead
+            of manual guesswork across dashboards, ContinuityMesh gives your team one structured
+            place to investigate, review, and recover.
           </p>
         </div>
 

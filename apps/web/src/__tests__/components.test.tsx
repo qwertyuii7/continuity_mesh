@@ -167,12 +167,12 @@ describe("ContinuityMesh UI components", () => {
   it("renders LandingPage with hero, workflow pipeline, and /login CTA", () => {
     renderWithProviders(<LandingPage />, "/");
     expect(
-      screen.getByText("Infrastructure incidents are complex. Recovery shouldn't be chaotic.")
+      screen.getByText("Resolve outages faster—with AI that shows its proof and waits for your approval.")
     ).toBeInTheDocument();
     expect(screen.getByText("INC-2048")).toBeInTheDocument();
     expect(screen.getByText("06 · HUMAN APPROVAL GATE")).toBeInTheDocument();
     expect(screen.getByText("CONFIDENTIAL COMPUTE / TEE — PLANNED")).toBeInTheDocument();
-    const demoLinks = screen.getAllByRole("link", { name: /Launch Demo|Explore the platform|Launch ContinuityMesh Demo/i });
+    const demoLinks = screen.getAllByRole("link", { name: /Launch Demo|Try the interactive demo|Launch ContinuityMesh Demo/i });
     expect(demoLinks.length).toBeGreaterThanOrEqual(3);
     expect(demoLinks[0]).toHaveAttribute("href", "/login");
   });

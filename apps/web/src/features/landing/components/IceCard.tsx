@@ -35,38 +35,36 @@ export function IceCard({
       onMouseLeave={handleMouseLeave}
       className={`cm-ice-card group relative rounded-[8px] border border-[#30363D] transition-all duration-300 hover:border-[#8B949E] ${className}`}
     >
-      {/* Accumulated Snow Ceiling / Drift on Top Edge */}
+      {/* Realistic Soft Accumulated Snow Drift Along Top Edge */}
       {snowCap && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-[4px] inset-x-0 z-30 h-[16px] overflow-visible"
+          className="pointer-events-none absolute -top-[2px] inset-x-0 z-30 h-[10px] overflow-hidden rounded-t-[8px] transition-opacity duration-300 group-hover:opacity-80"
         >
-          <svg
-            viewBox="0 0 400 18"
-            preserveAspectRatio="none"
-            className="h-full w-full drop-shadow-[0_2px_4px_rgba(240,246,252,0.18)]"
-          >
-            {/* Soft snow drift shadow/base */}
-            <path
-              d="M2,5 C28,0 64,6 105,3 C148,0 188,7 235,3 C282,0 326,6 368,2 C384,1 395,3 398,5 L398,9 C375,11 352,7 318,10 C276,13 236,7 195,11 C150,14 106,8 65,11 C32,13 14,9 2,9 Z"
-              fill="rgba(240, 246, 252, 0.35)"
-            />
-            {/* Crisp accumulated snow ceiling */}
-            <path
-              d="M2,4 C30,0 68,5 112,2 C158,0 198,6 244,2 C292,0 336,5 376,2 C388,1 396,2.5 398,4 L398,6.5 C365,8 332,4 288,7 C242,9 198,5 152,8 C104,10 56,5 2,7 Z"
-              fill="rgba(240, 246, 252, 0.88)"
-            />
-            {/* Subtle corner icicles */}
-            <path
-              d="M28,7 L31,15 L34,7 Z M142,8 L144.5,14 L147,8 Z M292,7 L294.5,15 L297,7 Z M366,7 L368.5,13 L371,7 Z"
-              fill="rgba(240, 246, 252, 0.55)"
-            />
-          </svg>
+          <div
+            className="h-full w-full"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(240,246,252,0.72) 0%, rgba(240,246,252,0.32) 45%, rgba(240,246,252,0.06) 80%, transparent 100%)",
+              maskImage:
+                "radial-gradient(60px 10px at 15% 0%, black 60%, transparent 100%), radial-gradient(90px 12px at 48% 0%, black 65%, transparent 100%), radial-gradient(75px 10px at 82% 0%, black 60%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0.75) 45%, rgba(0,0,0,0.95) 70%, rgba(0,0,0,0.65) 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-x-0 top-0 h-[2px]"
+            style={{
+              background:
+                "linear-gradient(90deg, transparent 2%, rgba(240,246,252,0.85) 18%, rgba(240,246,252,0.5) 45%, rgba(240,246,252,0.9) 75%, transparent 98%)",
+              filter: "blur(0.4px)",
+            }}
+          />
         </div>
       )}
 
       {/* Inner clipped container for crystalline ice hover refraction */}
-      <div className="relative overflow-hidden rounded-[7px] h-full flex flex-col justify-between">
+      <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[7px]">
         {/* Interactive Real-Ice Crystalline Refraction Layer on Hover */}
         <div
           aria-hidden="true"
