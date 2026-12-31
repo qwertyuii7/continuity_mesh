@@ -1,5 +1,7 @@
 import { CheckCircle2, GitMerge, Search, Shield } from "lucide-react";
 
+import { IceCard } from "./IceCard";
+
 const CAPABILITIES = [
   {
     icon: Search,
@@ -77,9 +79,9 @@ export function SolutionSection() {
           {CAPABILITIES.map((cap) => {
             const Icon = cap.icon;
             return (
-              <div
+              <IceCard
                 key={cap.title}
-                className="flex flex-col justify-between overflow-hidden rounded-[8px] border border-[#30363D] bg-[#161B22]"
+                className="flex flex-col justify-between bg-[#161B22]"
               >
                 {/* macOS Card Window Chrome */}
                 <div className="flex items-center justify-between border-b border-[#30363D] bg-[#0D1117] px-3 py-2">
@@ -114,7 +116,7 @@ export function SolutionSection() {
                     ))}
                   </div>
                 </div>
-              </div>
+              </IceCard>
             );
           })}
         </div>

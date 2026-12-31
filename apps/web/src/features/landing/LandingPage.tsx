@@ -8,12 +8,14 @@ import { LandingNavbar } from "./components/LandingNavbar";
 import { MetricsComparison } from "./components/MetricsComparison";
 import { ProblemSection } from "./components/ProblemSection";
 import { SecuritySection } from "./components/SecuritySection";
+import { SnowfallCanvas } from "./components/SnowfallCanvas";
 import { SolutionSection } from "./components/SolutionSection";
 import { WorkflowPipeline } from "./components/WorkflowPipeline";
 
 export function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#0D1117] text-[#F0F6FC]">
+    <div className="relative min-h-screen bg-[#0D1117] text-[#F0F6FC]">
+      <SnowfallCanvas />
       <LandingNavbar />
       <main>
         <HeroSection />

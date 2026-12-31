@@ -65,12 +65,12 @@ export function ContinuityMeshLogo() {
         width="20"
         height="20"
         rx="5"
-        stroke="var(--accent)"
-        strokeWidth="2"
+        stroke="var(--text-secondary)"
+        strokeWidth="1.75"
       />
-      <circle cx="8" cy="8" r="2" fill="var(--accent)" />
-      <circle cx="16" cy="8" r="2" fill="var(--success)" />
-      <circle cx="12" cy="16" r="2" fill="var(--text-primary)" />
+      <circle cx="8" cy="8" r="1.8" fill="var(--text-primary)" />
+      <circle cx="16" cy="8" r="1.8" fill="var(--success)" />
+      <circle cx="12" cy="16" r="1.8" fill="var(--text-primary)" />
       <path
         d="M9.5 9.2L11.2 14.3M14.5 9.2L12.8 14.3M10 8H14"
         stroke="var(--text-secondary)"

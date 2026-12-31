@@ -291,8 +291,8 @@ export function ApprovalDetailPage({ session }: { session: AuthSessionResponse }
                     type="button"
                     onClick={() => executeMutation.mutate()}
                     disabled={executeMutation.isPending}
-                    className="inline-flex h-9 items-center gap-2 rounded-[6px] px-4 text-sm font-medium text-white disabled:opacity-60"
-                    style={{ backgroundColor: "var(--accent)" }}
+                    className="inline-flex h-9 items-center gap-2 rounded-[6px] px-4 text-sm font-semibold disabled:opacity-60"
+                    style={{ backgroundColor: "var(--accent)", color: "var(--accent-fg)" }}
                   >
                     <Play className="h-4 w-4" aria-hidden="true" />
                     {executeMutation.isPending ? "Executing..." : "Execute in simulator"}

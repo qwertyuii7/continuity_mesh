@@ -1,5 +1,7 @@
 import { AlertTriangle, Clock, Layers } from "lucide-react";
 
+import { IceCard } from "./IceCard";
+
 const PROBLEMS = [
   {
     icon: Layers,
@@ -46,10 +48,7 @@ export function ProblemSection() {
           {PROBLEMS.map((p) => {
             const Icon = p.icon;
             return (
-              <div
-                key={p.title}
-                className="overflow-hidden rounded-[8px] border border-[#30363D] bg-[#161B22]"
-              >
+              <IceCard key={p.title} className="bg-[#161B22]">
                 <div className="flex items-center justify-between border-b border-[#30363D] bg-[#0D1117] px-3.5 py-2">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
                     <span className="h-2 w-2 rounded-full bg-[#30363D]" />
@@ -63,7 +62,7 @@ export function ProblemSection() {
                   <h3 className="mt-3 text-base font-semibold text-[#F0F6FC]">{p.title}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#8B949E]">{p.description}</p>
                 </div>
-              </div>
+              </IceCard>
             );
           })}
         </div>

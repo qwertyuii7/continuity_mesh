@@ -1,5 +1,7 @@
 import { Check, Circle, CircleDot } from "lucide-react";
 
+import { IceCard } from "./IceCard";
+
 const TELEMETRY_ROWS = [
   { ln: "01", label: "db_active_connections", value: "198 / 200", tone: "danger" as const },
   { ln: "02", label: "checkout_p95_latency_ms", value: "4800", tone: "danger" as const },
@@ -17,9 +19,8 @@ const AGENT_STREAM = [
 
 export function IncidentPreview() {
   return (
-    <div
-      className="overflow-hidden rounded-[8px] border border-[#30363D] bg-[#0D1117]"
-      aria-label="Simulated incident workspace preview"
+    <IceCard
+      className="bg-[#0D1117]"
     >
       {/* macOS + GitHub Editor Title Bar */}
       <div className="flex items-center justify-between border-b border-[#30363D] bg-[#161B22] px-3.5 py-2.5">
@@ -127,6 +128,6 @@ export function IncidentPreview() {
       <div className="border-t border-[#30363D] bg-[#161B22] px-3.5 py-1.5 font-mono text-[10px] tracking-wider text-[#6E7681]">
         SIMULATED INCIDENT · DEMONSTRATION ENVIRONMENT
       </div>
-    </div>
+    </IceCard>
   );
 }

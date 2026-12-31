@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 import uuid
 
 from fastapi import FastAPI, HTTPException, Request
@@ -15,13 +16,28 @@ from app.api.routes import (
 )
 from app.core.config import get_settings
 from app.core.errors import AppError, app_error_handler, http_exception_handler
+from app.db.base import Base
+from app.db.session import AsyncSessionLocal, engine
+from app.seed_demo import ensure_demo_seed
 
 settings = get_settings()
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    if settings.demo_mode:
+        async with AsyncSessionLocal() as db:
+            await ensure_demo_seed(db)
+    yield
+
 
 app = FastAPI(
     title=settings.app_name,
     version="0.1.0",
     openapi_url=f"{settings.api_v1_prefix}/openapi.json",
+    lifespan=lifespan,
 )
 
 app.add_middleware(

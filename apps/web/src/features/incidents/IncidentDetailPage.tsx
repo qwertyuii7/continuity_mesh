@@ -148,8 +148,8 @@ export function IncidentDetailPage({ session }: { session: AuthSessionResponse }
                 type="button"
                 onClick={() => runInvestigationMutation.mutate()}
                 disabled={runInvestigationMutation.isPending}
-                className="inline-flex h-9 items-center gap-2 rounded-[6px] px-3.5 text-sm font-medium text-white disabled:opacity-60"
-                style={{ backgroundColor: "var(--accent)" }}
+                className="inline-flex h-9 items-center gap-2 rounded-[6px] px-3.5 text-sm font-semibold disabled:opacity-60"
+                style={{ backgroundColor: "var(--accent)", color: "var(--accent-fg)" }}
               >
                 <Play className="h-4 w-4" aria-hidden="true" />
                 {runInvestigationMutation.isPending ? "Starting..." : "Run investigation"}
@@ -315,8 +315,8 @@ export function IncidentDetailPage({ session }: { session: AuthSessionResponse }
                                   className="rounded border px-2 py-0.5 font-mono text-xs hover:underline"
                                   style={{
                                     backgroundColor: "var(--accent-subtle)",
-                                    borderColor: "rgba(47,129,247,0.4)",
-                                    color: "var(--info)",
+                                    borderColor: "var(--border)",
+                                    color: "var(--text-primary)",
                                   }}
                                 >
                                   {ev ? ev.evidence_key : eid.slice(0, 8)}
@@ -564,8 +564,8 @@ export function IncidentDetailPage({ session }: { session: AuthSessionResponse }
                         action={
                           <Link
                             to={`/approvals/${plan.id}`}
-                            className="inline-flex h-8 items-center gap-1.5 rounded-[6px] px-3 text-xs font-medium text-white no-underline"
-                            style={{ backgroundColor: "var(--accent)" }}
+                            className="inline-flex h-8 items-center gap-1.5 rounded-[6px] px-3 text-xs font-semibold no-underline"
+                            style={{ backgroundColor: "var(--accent)", color: "var(--accent-fg)" }}
                           >
                             <GitPullRequest className="h-3.5 w-3.5" aria-hidden="true" />
                             Open approval review

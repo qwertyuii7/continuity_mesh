@@ -69,8 +69,8 @@ export function IncidentsListPage({ session }: { session: AuthSessionResponse })
           type="button"
           onClick={() => replayMutation.mutate()}
           disabled={replayMutation.isPending}
-          className="inline-flex h-9 items-center gap-2 rounded-[6px] px-3.5 text-sm font-medium text-white disabled:opacity-60"
-          style={{ backgroundColor: "var(--accent)" }}
+          className="inline-flex h-9 items-center gap-2 rounded-[6px] px-3.5 text-sm font-semibold disabled:opacity-60"
+          style={{ backgroundColor: "var(--accent)", color: "var(--accent-fg)" }}
         >
           <Play className="h-4 w-4" aria-hidden="true" />
           {replayMutation.isPending ? "Replaying..." : "Replay scenario"}

@@ -1,3 +1,5 @@
+import { IceCard } from "./IceCard";
+
 export function MetricsComparison() {
   return (
     <section className="border-b border-[#30363D] py-16 sm:py-20">
@@ -13,7 +15,7 @@ export function MetricsComparison() {
 
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
           {/* Before macOS Window */}
-          <div className="overflow-hidden rounded-[8px] border border-[#30363D] bg-[#0D1117]">
+          <IceCard className="bg-[#0D1117]">
             <div className="flex items-center justify-between border-b border-[#30363D] bg-[#161B22] px-4 py-2.5">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -41,10 +43,10 @@ export function MetricsComparison() {
                 <span className="font-semibold text-[#D29922]">18.0%</span>
               </div>
             </div>
-          </div>
+          </IceCard>
 
           {/* After macOS Window */}
-          <div className="overflow-hidden rounded-[8px] border border-[#30363D] bg-[#0D1117]">
+          <IceCard className="bg-[#0D1117]">
             <div className="flex items-center justify-between border-b border-[#30363D] bg-[#161B22] px-4 py-2.5">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -72,7 +74,7 @@ export function MetricsComparison() {
                 <span className="font-semibold text-[#3FB950]">2.0%</span>
               </div>
             </div>
-          </div>
+          </IceCard>
         </div>
 
         <p className="mt-4 font-mono text-[11px] text-[#6E7681]">

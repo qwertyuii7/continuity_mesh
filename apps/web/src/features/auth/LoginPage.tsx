@@ -60,8 +60,8 @@ export function LoginPage() {
           type="button"
           onClick={() => demoMutation.mutate()}
           disabled={demoMutation.isPending}
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-[6px] px-4 py-2.5 text-sm font-medium text-white transition-opacity disabled:opacity-60"
-          style={{ backgroundColor: "var(--accent)" }}
+          className="mt-5 flex w-full items-center justify-center gap-2 rounded-[6px] px-4 py-2.5 text-sm font-semibold transition-opacity disabled:opacity-60"
+          style={{ backgroundColor: "var(--accent)", color: "var(--accent-fg)" }}
         >
           <span>
             {demoMutation.isPending
