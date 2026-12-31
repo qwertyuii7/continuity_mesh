@@ -1,7 +1,5 @@
 import { Github } from "lucide-react";
 
-import { ContinuityMeshLogo } from "../../../components/layout/AppShell";
-
 const GITHUB_REPO_URL = "https://github.com/qwertyuii7/continuity_mesh";
 
 export function LandingFooter() {
@@ -10,7 +8,12 @@ export function LandingFooter() {
       <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
         <div>
           <div className="flex items-center gap-2">
-            <ContinuityMeshLogo />
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" stroke="#8B949E" strokeWidth="1.75" />
+              <circle cx="8" cy="8" r="1.8" fill="#F0F6FC" />
+              <circle cx="16" cy="8" r="1.8" fill="#3FB950" />
+              <circle cx="12" cy="16" r="1.8" fill="#F0F6FC" />
+            </svg>
             <span className="text-sm font-semibold text-[#F0F6FC]">ContinuityMesh</span>
           </div>
           <p className="mt-2 text-xs text-[#8B949E]">

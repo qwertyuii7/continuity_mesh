@@ -3,22 +3,26 @@ import { FileClock, Lock, ShieldCheck, Terminal } from "lucide-react";
 const PRINCIPLES = [
   {
     icon: Lock,
+    rule: "POLICY_01 · HUMAN_GATE",
     title: "Human-in-the-loop",
     description: "Recovery proposals require explicit approval before execution.",
   },
   {
     icon: ShieldCheck,
+    rule: "POLICY_02 · ALLOWLIST",
     title: "Deterministic policy engine",
     description: "The LLM cannot independently authorize infrastructure changes.",
   },
   {
     icon: Terminal,
+    rule: "POLICY_03 · SIMULATED_ONLY",
     title: "Simulator-first execution",
     description:
       "The current demonstration executes only allowlisted simulated actions, not live production changes.",
   },
   {
     icon: FileClock,
+    rule: "POLICY_04 · HASH_CHAIN",
     title: "Auditable decisions",
     description: "Workflow actions are recorded with a hash-chained audit trail.",
   },
@@ -29,8 +33,8 @@ export function SecuritySection() {
     <section id="security" className="border-b border-[#30363D] py-16 sm:py-20">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
         <div className="max-w-2xl">
-          <div className="font-mono text-[11px] font-semibold tracking-wider text-[#58A6FF]">
-            SECURITY &amp; GOVERNANCE
+          <div className="font-mono text-[11px] font-semibold tracking-wider text-[#8B949E]">
+            05 · SECURITY &amp; GOVERNANCE
           </div>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#F0F6FC] sm:text-3xl">
             Autonomy with boundaries.
@@ -43,20 +47,26 @@ export function SecuritySection() {
             return (
               <div
                 key={p.title}
-                className="rounded-[6px] border border-[#30363D] bg-[#161B22] p-5"
+                className="overflow-hidden rounded-[8px] border border-[#30363D] bg-[#161B22]"
               >
-                <div className="flex items-center gap-2.5">
-                  <Icon className="h-4 w-4 text-[#58A6FF]" aria-hidden="true" />
-                  <h3 className="text-sm font-semibold text-[#F0F6FC]">{p.title}</h3>
+                <div className="flex items-center justify-between border-b border-[#30363D] bg-[#0D1117] px-4 py-2 font-mono text-[11px] text-[#6E7681]">
+                  <span>{p.rule}</span>
+                  <span className="text-[#3FB950]">ENFORCED</span>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#8B949E]">{p.description}</p>
+                <div className="p-5">
+                  <div className="flex items-center gap-2.5">
+                    <Icon className="h-4 w-4 text-[#F0F6FC]" aria-hidden="true" />
+                    <h3 className="text-sm font-semibold text-[#F0F6FC]">{p.title}</h3>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-[#8B949E]">{p.description}</p>
+                </div>
               </div>
             );
           })}
         </div>
 
         {/* Planned TEE note */}
-        <div className="mt-6 rounded-[6px] border border-[#30363D] bg-[#161B22] p-4">
+        <div className="mt-6 rounded-[8px] border border-[#30363D] bg-[#161B22] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs font-semibold text-[#D29922]">
               CONFIDENTIAL COMPUTE / TEE — PLANNED
