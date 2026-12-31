@@ -8,6 +8,7 @@ import { SeverityBadge, StatusBadge } from "../components/ui/Badges";
 import { DiffViewer } from "../components/ui/DiffViewer";
 import { ApprovalDetailPage } from "../features/approvals/ApprovalDetailPage";
 import { IncidentsListPage } from "../features/incidents/IncidentsListPage";
+import { LandingPage } from "../features/landing/LandingPage";
 import type { AuthSessionResponse } from "../types/api";
 
 const MOCK_SESSION: AuthSessionResponse = {
@@ -160,5 +161,18 @@ describe("ContinuityMesh UI components", () => {
     expect(screen.getByText("ACTION_ALLOWLIST")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Approve plan/i })).toBeInTheDocument();
     vi.unstubAllGlobals();
+  });
+
+  it("renders LandingPage with hero, workflow pipeline, and /login CTA", () => {
+    renderWithProviders(<LandingPage />, "/");
+    expect(
+      screen.getByText("Infrastructure incidents are complex. Recovery shouldn't be chaotic.")
+    ).toBeInTheDocument();
+    expect(screen.getByText("INC-2048")).toBeInTheDocument();
+    expect(screen.getByText("06 · HUMAN APPROVAL GATE")).toBeInTheDocument();
+    expect(screen.getByText("CONFIDENTIAL COMPUTE / TEE — PLANNED")).toBeInTheDocument();
+    const demoLinks = screen.getAllByRole("link", { name: /Launch Demo|Explore the platform|Launch ContinuityMesh Demo/i });
+    expect(demoLinks.length).toBeGreaterThanOrEqual(3);
+    expect(demoLinks[0]).toHaveAttribute("href", "/login");
   });
 });

@@ -1,0 +1,77 @@
+import { FileClock, Lock, ShieldCheck, Terminal } from "lucide-react";
+
+const PRINCIPLES = [
+  {
+    icon: Lock,
+    title: "Human-in-the-loop",
+    description: "Recovery proposals require explicit approval before execution.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Deterministic policy engine",
+    description: "The LLM cannot independently authorize infrastructure changes.",
+  },
+  {
+    icon: Terminal,
+    title: "Simulator-first execution",
+    description:
+      "The current demonstration executes only allowlisted simulated actions, not live production changes.",
+  },
+  {
+    icon: FileClock,
+    title: "Auditable decisions",
+    description: "Workflow actions are recorded with a hash-chained audit trail.",
+  },
+];
+
+export function SecuritySection() {
+  return (
+    <section id="security" className="border-b border-[#30363D] py-16 sm:py-20">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+        <div className="max-w-2xl">
+          <div className="font-mono text-[11px] font-semibold tracking-wider text-[#58A6FF]">
+            SECURITY &amp; GOVERNANCE
+          </div>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#F0F6FC] sm:text-3xl">
+            Autonomy with boundaries.
+          </h2>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {PRINCIPLES.map((p) => {
+            const Icon = p.icon;
+            return (
+              <div
+                key={p.title}
+                className="rounded-[6px] border border-[#30363D] bg-[#161B22] p-5"
+              >
+                <div className="flex items-center gap-2.5">
+                  <Icon className="h-4 w-4 text-[#58A6FF]" aria-hidden="true" />
+                  <h3 className="text-sm font-semibold text-[#F0F6FC]">{p.title}</h3>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-[#8B949E]">{p.description}</p>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Planned TEE note */}
+        <div className="mt-6 rounded-[6px] border border-[#30363D] bg-[#161B22] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-xs font-semibold text-[#D29922]">
+              CONFIDENTIAL COMPUTE / TEE — PLANNED
+            </span>
+            <span className="font-mono text-[11px] text-[#6E7681]">
+              INTERFACE DEFINED · NOT ACTIVE IN MVP
+            </span>
+          </div>
+          <p className="mt-1.5 text-xs leading-relaxed text-[#8B949E]">
+            Confidential computing with remote attestation and key-release policies is a planned
+            future capability for privacy-preserving cross-organization analysis, not an active
+            verified feature in the v0.1 demonstration.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

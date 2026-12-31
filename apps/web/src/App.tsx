@@ -9,6 +9,7 @@ import { AuditPage } from "./features/audit/AuditPage";
 import { LoginPage } from "./features/auth/LoginPage";
 import { IncidentDetailPage } from "./features/incidents/IncidentDetailPage";
 import { IncidentsListPage } from "./features/incidents/IncidentsListPage";
+import { LandingPage } from "./features/landing/LandingPage";
 import { OverviewPage } from "./features/overview/OverviewPage";
 import { ServicesPage } from "./features/services/ServicesPage";
 import { SettingsPage } from "./features/settings/SettingsPage";
@@ -64,6 +65,7 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <Routes>
+          <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/*" element={<AuthenticatedRoutes />} />
         </Routes>

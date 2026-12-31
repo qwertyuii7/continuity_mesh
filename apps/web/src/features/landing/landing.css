@@ -1,0 +1,78 @@
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes cm-signal-flow {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cm-stage-cycle {
+  0%, 100% {
+    border-color: #30363D;
+    background-color: #161B22;
+  }
+  12%, 22% {
+    border-color: #58A6FF;
+    background-color: rgba(88, 166, 255, 0.08);
+  }
+}
+
+@keyframes cm-gate-cycle {
+  0%, 45%, 100% {
+    border-color: rgba(210, 153, 34, 0.45);
+    background-color: rgba(210, 153, 34, 0.06);
+  }
+  55%, 70% {
+    border-color: #D29922;
+    background-color: rgba(210, 153, 34, 0.14);
+  }
+}
+
+@keyframes cm-verify-cycle {
+  0%, 65%, 100% {
+    border-color: #30363D;
+    background-color: #161B22;
+  }
+  75%, 92% {
+    border-color: #3FB950;
+    background-color: rgba(63, 185, 80, 0.09);
+  }
+}
+
+.cm-signal-line {
+  stroke-dasharray: 6 6;
+  animation: cm-signal-flow 1.4s linear infinite;
+}
+
+.cm-stage-1 { animation: cm-stage-cycle 12s ease-in-out infinite 0s; }
+.cm-stage-2 { animation: cm-stage-cycle 12s ease-in-out infinite 1.2s; }
+.cm-stage-3 { animation: cm-stage-cycle 12s ease-in-out infinite 2.4s; }
+.cm-stage-4 { animation: cm-stage-cycle 12s ease-in-out infinite 3.8s; }
+.cm-stage-5 { animation: cm-stage-cycle 12s ease-in-out infinite 5.0s; }
+.cm-stage-6 { animation: cm-gate-cycle 12s ease-in-out infinite 0s; }
+.cm-stage-7 { animation: cm-stage-cycle 12s ease-in-out infinite 7.6s; }
+.cm-stage-8 { animation: cm-verify-cycle 12s ease-in-out infinite 0s; }
+.cm-stage-9 { animation: cm-verify-cycle 12s ease-in-out infinite 0.8s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cm-signal-line,
+  .cm-stage-1,
+  .cm-stage-2,
+  .cm-stage-3,
+  .cm-stage-4,
+  .cm-stage-5,
+  .cm-stage-6,
+  .cm-stage-7,
+  .cm-stage-8,
+  .cm-stage-9 {
+    animation: none !important;
+  }
+}
